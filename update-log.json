@@ -1,0 +1,79 @@
+{
+  "project": "Carnes CPA Website",
+  "version": "1.0.0",
+  "lastUpdated": "2024-12-19",
+  "logs": [
+    {
+      "logId": "NAV-001",
+      "date": "2024-12-19",
+      "section": "Header/Navbar/NavMenu",
+      "priority": "High",
+      "status": "In Progress",
+      "description": "Navbar scroll behavior and logo optimization",
+      "changes": [
+        {
+          "id": "NAV-001-1",
+          "type": "Feature",
+          "title": "Dual Logo System",
+          "description": "Implement two logo variants - one for dark background (hero section) and one for white background (scrolled state)",
+          "requirements": [
+            "Logo for dark background (white/light colored logo)",
+            "Logo for white background (dark colored logo)",
+            "Dynamic logo switching based on scroll position",
+            "Smooth transition between logo variants"
+          ],
+          "status": "Pending",
+          "files": ["styles.css", "script.js", "index.html"]
+        },
+        {
+          "id": "NAV-001-2",
+          "type": "Bug Fix",
+          "title": "Nav Menu Text Color Issues",
+          "description": "Fix text color of navigation menu items when navbar background changes from dark to white on scroll",
+          "requirements": [
+            "White text on dark background (initial state)",
+            "Dark text on white background (scrolled state)",
+            "Apply same logic to mobile menu icon",
+            "Smooth color transitions"
+          ],
+          "status": "Pending",
+          "files": ["styles.css", "script.js"]
+        },
+        {
+          "id": "NAV-001-3",
+          "type": "Enhancement",
+          "title": "Scroll-to-Top Behavior",
+          "description": "Ensure navbar returns to initial styling when user scrolls back to hero section",
+          "requirements": [
+            "Detect when user scrolls back to hero section",
+            "Revert navbar background to transparent/dark",
+            "Switch back to light logo variant",
+            "Revert text colors to white",
+            "Maintain smooth transitions"
+          ],
+          "status": "Pending",
+          "files": ["script.js", "styles.css"]
+        }
+      ],
+      "technicalNotes": {
+        "scrollThreshold": "50px from top",
+        "heroSectionHeight": "Dynamic based on viewport",
+        "transitionDuration": "0.3s ease",
+        "logoSwitchPoint": "Same as navbar background change"
+      },
+      "testing": [
+        "Test on desktop browsers",
+        "Test on mobile devices",
+        "Test smooth scrolling behavior",
+        "Test logo transitions",
+        "Test text color changes"
+      ]
+    }
+  ],
+  "projectStats": {
+    "totalLogs": 1,
+    "completed": 0,
+    "inProgress": 1,
+    "pending": 0
+  }
+} 

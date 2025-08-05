@@ -12,25 +12,93 @@ document.addEventListener('DOMContentLoaded', function() {
 // Navigation Functionality
 function initNavigation() {
     const navbar = document.getElementById('navbar');
+    const navlogo = document.getElementById('nav-logo');
     const navLinks = document.querySelectorAll('.nav-link');
     
     // Add scroll event listener for navbar background
+    // Use navbar height as the scroll threshold for style changes
+    let navbarHeight = navbar.offsetHeight || 0;
+    const navMenu = document.getElementById('nav-menu');
+    const navLinksArr = Array.from(document.querySelectorAll('.nav-link'));
+
+    function setNavbarHeroStyle() {
+        navbar.style.background = 'linear-gradient(135deg, var(--soft-black) 0%, var(--charcoal-gray) 50%, var(--gray-800) 100%)';
+        navbar.style.backgroundColor = '';
+        navbar.style.backdropFilter = 'none';
+        navlogo.src = 'assest/carnes-logo-darkBG.png';
+        navLinksArr.forEach(link => {
+            link.style.color = 'var(--ivory-white)';
+            link.onmouseover = function() { this.style.color = 'var(--flame-bronze)'; };
+            link.onmouseout = function() { this.style.color = 'var(--ivory-white)'; };
+        });
+
+        // Style the mobile menu icon (hamburger/close) for hero (dark) background
+        const navToggle = document.getElementById('nav-toggle');
+        if (navToggle) {
+            const icon = navToggle.querySelector('i');
+            if (icon) {
+                icon.style.color = 'var(--ivory-white)';
+                icon.onmouseover = function() { this.style.color = 'var(--flame-bronze)'; };
+                icon.onmouseout = function() { this.style.color = 'var(--ivory-white)'; };
+            }
+        }
+    }
+
+    function setNavbarScrolledStyle() {
+        navbar.style.background = '';
+        navbar.style.backgroundColor = 'rgba(255, 255, 255, 0.95)';
+        navbar.style.backdropFilter = 'blur(10px)';
+        navlogo.src = 'assest/carnes-logo.png';
+        navLinksArr.forEach(link => {
+            link.style.color = 'var(--slate-gray)';
+            link.onmouseover = function() { this.style.color = 'var(--burnt-copper)'; };
+            link.onmouseout = function() { this.style.color = 'var(--slate-gray)'; };
+        });
+
+        // Style the mobile menu icon (hamburger/close) for scrolled (light) background
+        const navToggle = document.getElementById('nav-toggle');
+        if (navToggle) {
+            const icon = navToggle.querySelector('i');
+            if (icon) {
+                icon.style.color = 'var(--slate-gray)';
+                icon.onmouseover = function() { this.style.color = 'var(--burnt-copper)'; };
+                icon.onmouseout = function() { this.style.color = 'var(--slate-gray)'; };
+            }
+        }
+    }
+
+    window.addEventListener('resize', function() {
+        navbarHeight = navbar.offsetHeight || 0;
+    });
+
+    // Initial style on load
+    if (window.scrollY <= navbarHeight) {
+        setNavbarHeroStyle();
+    } else {
+        setNavbarScrolledStyle();
+    }
+
     window.addEventListener('scroll', function() {
-        if (window.scrollY > 50) {
-            navbar.style.backgroundColor = 'rgba(255, 255, 255, 0.95)';
-            navbar.style.backdropFilter = 'blur(10px)';
+        if (window.scrollY <= navbarHeight) {
+            setNavbarHeroStyle();
         } else {
-            navbar.style.backgroundColor = 'var(--white)';
-            navbar.style.backdropFilter = 'none';
+            setNavbarScrolledStyle();
         }
     });
+    
     
     // Add click event listeners to navigation links
     navLinks.forEach(link => {
         link.addEventListener('click', function(e) {
-            e.preventDefault();
             const section = this.getAttribute('data-section');
-            scrollToSection(section);
+            if (section === 'home') {
+                e.preventDefault();
+                // Scroll to top smoothly
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            } else {
+                e.preventDefault();
+                scrollToSection(section);
+            }
         });
     });
 }
@@ -40,11 +108,11 @@ function initMobileMenu() {
     const navToggle = document.getElementById('nav-toggle');
     const navMobile = document.getElementById('nav-mobile');
     const navLinksMobile = document.querySelectorAll('.nav-link-mobile');
-    
+
     // Toggle mobile menu
     navToggle.addEventListener('click', function() {
         navMobile.classList.toggle('active');
-        
+
         // Toggle icon
         const icon = this.querySelector('i');
         if (navMobile.classList.contains('active')) {
@@ -53,16 +121,28 @@ function initMobileMenu() {
             icon.className = 'fas fa-bars';
         }
     });
-    
-    // Close mobile menu when clicking on a link
+
+    // Add click-to-scroll functionality and close mobile menu when clicking on a link
     navLinksMobile.forEach(link => {
-        link.addEventListener('click', function() {
+        link.addEventListener('click', function(e) {
             navMobile.classList.remove('active');
             const icon = navToggle.querySelector('i');
             icon.className = 'fas fa-bars';
+
+            // Click-to-scroll functionality
+            const section = this.getAttribute('data-section');
+            if (section === 'home') {
+                e.preventDefault();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            } else {
+                e.preventDefault();
+                if (typeof scrollToSection === 'function') {
+                    scrollToSection(section);
+                }
+            }
         });
     });
-    
+
     // Close mobile menu when clicking outside
     document.addEventListener('click', function(e) {
         if (!navToggle.contains(e.target) && !navMobile.contains(e.target)) {
@@ -75,29 +155,52 @@ function initMobileMenu() {
 
 // Scroll Tracking for Active Navigation
 function initScrollTracking() {
-    const sections = ['services', 'about', 'testimonials', 'contact'];
+    // Map nav link data-section to one or more section IDs in DOM
+    const sectionMap = {
+        'home': ['hero', 'stats'],
+        'services': ['service', 'why-choose-us', 'process'],
+        'about': ['about'],
+        'testimonials': ['testimonials'],
+        'contact': ['final-cta', 'contact']
+    };
     const navLinks = document.querySelectorAll('.nav-link');
-    
+
+    // Flatten all unique section IDs for scroll tracking
+    const allSections = Array.from(
+        new Set(Object.values(sectionMap).flat())
+    );
+
     window.addEventListener('scroll', function() {
         const scrollPosition = window.scrollY + 100;
-        
-        // Find the current active section
-        let activeSection = '';
-        for (const section of sections) {
-            const element = document.getElementById(section);
+
+        // Find the current active section id
+        let currentSectionId = '';
+        for (const sectionId of allSections) {
+            const element = document.getElementById(sectionId);
             if (element) {
                 const { offsetTop, offsetHeight } = element;
                 if (scrollPosition >= offsetTop && scrollPosition < offsetTop + offsetHeight) {
-                    activeSection = section;
+                    currentSectionId = sectionId;
                     break;
                 }
             }
         }
-        
+
+        // Determine which nav link should be active
+        let activeNav = '';
+        if (currentSectionId) {
+            for (const [nav, ids] of Object.entries(sectionMap)) {
+                if (ids.includes(currentSectionId)) {
+                    activeNav = nav;
+                    break;
+                }
+            }
+        }
+
         // Update active navigation link
         navLinks.forEach(link => {
             link.classList.remove('active');
-            if (link.getAttribute('data-section') === activeSection) {
+            if (link.getAttribute('data-section') === activeNav) {
                 link.classList.add('active');
             }
         });
