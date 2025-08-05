@@ -38,14 +38,15 @@
     <nav class="navbar" id="navbar">
         <div class="nav-container">
             <div class="nav-logo">
-                <img src="assest/carnes-logo.png" alt="Carnes CPA Logo" class="logo-img">
+                <img src="assest/carnes-logo-darkBG.png" alt="Carnes CPA Logo" class="logo-img" id="nav-logo">
             </div>
             
             <!-- Desktop Navigation -->
             <div class="nav-menu" id="nav-menu">
-                <button class="nav-link" data-section="services">Services</button>
-                <button class="nav-link" data-section="about">About</button>
+                <button class="nav-link" data-section="home">Home</button>
+                <button class="nav-link" data-section="services">Services</button>     
                 <button class="nav-link" data-section="testimonials">Reviews</button>
+                <button class="nav-link" data-section="about">About</button>
                 <button class="nav-link" data-section="contact">Contact</button>
                 <a href="tel:816-489-7878" class="nav-cta">
                     <i class="fas fa-phone"></i>Call Now
@@ -60,9 +61,10 @@
         
         <!-- Mobile Navigation Menu -->
         <div class="nav-mobile" id="nav-mobile">
+            <button class="nav-link-mobile" data-section="home">Home</button>
             <button class="nav-link-mobile" data-section="services">Services</button>
-            <button class="nav-link-mobile" data-section="about">About</button>
             <button class="nav-link-mobile" data-section="testimonials">Reviews</button>
+            <button class="nav-link-mobile" data-section="about">About</button>
             <button class="nav-link-mobile" data-section="contact">Contact</button>
             <a href="tel:816-489-7878" class="nav-cta-mobile">
                 <i class="fas fa-phone"></i>Call (816) 489-7878
@@ -75,8 +77,10 @@
         <div class="hero-container">
             <div class="hero-content">
                 <div class="hero-badge">
-                    <i class="fas fa-star"></i>
-                    <span>5.0 Stars</span> •<i class="fa-solid fa-magnifying-glass-location"></i> <span>8+ Reviews</span> • <i class="fa-solid fa-thumbs-up"></i><span>14+ Years</span>
+                    <span>⭐ 5.0 Rating</span>
+                    <span style="margin: 0 0.75em;">📍 Kansas City</span>
+                    <span style="margin: 0 0.75em;">🧾 14+ Years</span>
+                    <span style="margin-left: 0.75em;">💼 100+ Clients</span>
                 </div>
                 <h1 class="hero-title">
                     Helping You Make Sense of 
@@ -93,7 +97,7 @@
                     </button>
                     <a href="tel:816-489-7878" class="btn-secondary">
                         <i class="fas fa-phone"></i>
-                        (816) 489-7878
+                        Call Now
                     </a>
                 </div>
                 
@@ -126,32 +130,24 @@
         <div class="container">
             <div class="stats-grid">
                 <div class="stat-item">
-                    <div class="stat-number">5.0</div>
-                    <div class="stat-label">Star Rating Across All Platforms</div>
-                    <div class="stat-stars">
-                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
-                    </div>
+                    <div class="stat-icon" aria-hidden="true" style="font-size:2rem;"><i class="fa-solid fa-brain"></i></div>
+                    <div class="stat-title" style="font-weight:700;">Tailored Strategies</div>
+                    <div class="stat-label">Custom financial solutions built around your business and lifestyle.</div>
                 </div>
                 <div class="stat-item">
-                    <div class="stat-number">14+</div>
-                    <div class="stat-label">Years Serving Kansas City</div>
-                    <div class="stat-icon">
-                        <i class="fas fa-calendar-alt"></i>
-                    </div>
+                    <div class="stat-icon" aria-hidden="true" style="font-size:2rem;"><i class="fa-solid fa-chart-area"></i></div>
+                    <div class="stat-title" style="font-weight:700;">Audit-Ready Records</div>
+                    <div class="stat-label">Get peace of mind with precise, compliant tax and audit preparation.</div>
                 </div>
                 <div class="stat-item">
-                    <div class="stat-number">Same Day</div>
-                    <div class="stat-label">Response to Your Questions</div>
-                    <div class="stat-icon">
-                        <i class="fas fa-clock"></i>
-                    </div>
+                    <div class="stat-icon" aria-hidden="true" style="font-size:2rem;"><i class="fa-solid fa-robot"></i></div>
+                    <div class="stat-title" style="font-weight:700;">AI-Powered Efficiency</div>
+                    <div class="stat-label">Smart tools and automation for faster turnarounds and better insights.</div>
                 </div>
                 <div class="stat-item">
-                    <div class="stat-number">CPA</div>
-                    <div class="stat-label">Licensed Certified Public Accountant</div>
-                    <div class="stat-icon">
-                        <i class="fas fa-certificate"></i>
-                    </div>
+                    <div class="stat-icon" aria-hidden="true" style="font-size:2rem;"><i class="fa-solid fa-building"></i></div>
+                    <div class="stat-title" style="font-weight:700;">Community-Focused</div>
+                    <div class="stat-label">Serving individuals &amp; small businesses in KC with care and integrity.</div>
                 </div>
             </div>
         </div>
@@ -336,9 +332,15 @@
                     <blockquote class="testimonial-text">
                         "Great company that provides great customer service, finds time to answer any question, provides a great product & service and does everything for a fair rate. I'd encourage anyone looking for professional services to give Carnes CPA a call, I highly recommend!"
                     </blockquote>
-                    <div class="testimonial-source">
-                        <div class="testimonial-platform">Google Review</div>
-                        <div class="testimonial-client">Verified Client</div>
+                    <div class="testimonial-source" style="display: flex; align-items: flex-start; gap: 0.75rem;">
+                        <div style="display: flex; flex-direction: column; gap: 0.15rem;">
+                            <div class="testimonial-platform" style="display: flex; align-items: center; gap: 0.4em;">
+                                <span>Google Review</span>
+                            </div>
+                            <div class="testimonial-client" style="display: flex; align-items: center; gap: 0.4em;">
+                                <span>Verified Client</span>
+                            </div>
+                        </div>
                     </div>
                 </div>
                 
@@ -349,9 +351,15 @@
                     <blockquote class="testimonial-text">
                         "Sam and his team are like no other accounting firm out there, they are down to earth and treat their clients with upmost respect every time."
                     </blockquote>
-                    <div class="testimonial-source">
-                        <div class="testimonial-platform">Google Review</div>
-                        <div class="testimonial-client">Business Client</div>
+                    <div class="testimonial-source" style="display: flex; align-items: flex-start; gap: 0.75rem;">
+                        <div style="display: flex; flex-direction: column; gap: 0.15rem;">
+                            <div class="testimonial-platform" style="display: flex; align-items: center; gap: 0.4em;">
+                                <span>Google Review</span>
+                            </div>
+                            <div class="testimonial-client" style="display: flex; align-items: center; gap: 0.4em;">
+                                <span>Business Client</span>
+                            </div>
+                        </div>
                     </div>
                 </div>
                 
@@ -362,9 +370,15 @@
                     <blockquote class="testimonial-text">
                         "Super pleased with Carnes CPA. Glad they are taking care of my business and personal needs as it relates to accounting. Always friendly and timely too!!! SIX STARS!!!"
                     </blockquote>
-                    <div class="testimonial-source">
-                        <div class="testimonial-platform">Google Review</div>
-                        <div class="testimonial-client">Individual & Business Client</div>
+                    <div class="testimonial-source" style="display: flex; align-items: flex-start; gap: 0.75rem;">
+                        <div style="display: flex; flex-direction: column; gap: 0.15rem;">
+                            <div class="testimonial-platform" style="display: flex; align-items: center; gap: 0.4em;">
+                                <span>Google Review</span>
+                            </div>
+                            <div class="testimonial-client" style="display: flex; align-items: center; gap: 0.4em;">
+                                <span>Individual &amp; Business Client</span>
+                            </div>
+                        </div>
                     </div>
                 </div>
                 
@@ -375,9 +389,15 @@
                     <blockquote class="testimonial-text">
                         "Sam is great! He will explain those nasty feds as best he can - and more importantly, he'll help you do your taxes right."
                     </blockquote>
-                    <div class="testimonial-source">
-                        <div class="testimonial-platform">Google Review</div>
-                        <div class="testimonial-client">Tax Client</div>
+                    <div class="testimonial-source" style="display: flex; align-items: flex-start; gap: 0.75rem;">
+                        <div style="display: flex; flex-direction: column; gap: 0.15rem;">
+                            <div class="testimonial-platform" style="display: flex; align-items: center; gap: 0.4em;">
+                                <span>Google Review</span>
+                            </div>
+                            <div class="testimonial-client" style="display: flex; align-items: center; gap: 0.4em;">
+                                <span>Tax Client</span>
+                            </div>
+                        </div>
                     </div>
                 </div>
                 
@@ -388,9 +408,15 @@
                     <blockquote class="testimonial-text">
                         "I didn't know how great this place was until I attempted to use another firm. This place is great with communication, responding back to questions in a very timely manner, customer service, and having great systems in place."
                     </blockquote>
-                    <div class="testimonial-source">
-                        <div class="testimonial-platform">Google Review</div>
-                        <div class="testimonial-client">Satisfied Client</div>
+                    <div class="testimonial-source" style="display: flex; align-items: flex-start; gap: 0.75rem;">
+                        <div style="display: flex; flex-direction: column; gap: 0.15rem;">
+                            <div class="testimonial-platform" style="display: flex; align-items: center; gap: 0.4em;">
+                                <span>Google Review</span>
+                            </div>
+                            <div class="testimonial-client" style="display: flex; align-items: center; gap: 0.4em;">
+                                <span>Satisfied Client</span>
+                            </div>
+                        </div>
                     </div>
                 </div>
                 
@@ -401,9 +427,15 @@
                     <blockquote class="testimonial-text">
                         "Sam and the Carnes team is a true blessing to any new business owner like myself."
                     </blockquote>
-                    <div class="testimonial-source">
-                        <div class="testimonial-platform">Google Review</div>
-                        <div class="testimonial-client">Business Owner</div>
+                    <div class="testimonial-source" style="display: flex; align-items: flex-start; gap: 0.75rem;">
+                        <div style="display: flex; flex-direction: column; gap: 0.15rem;">
+                            <div class="testimonial-platform" style="display: flex; align-items: center; gap: 0.4em;">
+                                <span>Google Review</span>
+                            </div>
+                            <div class="testimonial-client" style="display: flex; align-items: center; gap: 0.4em;">
+                                <span>Business Owner</span>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -414,7 +446,7 @@
                     <span>All reviews verified • 5.0 star average across platforms</span>
                 </div>
                 
-                <a href="https://www.google.com/maps/place/Carnes+CPA+LLC" target="_blank" rel="noopener noreferrer" class="btn-primary">
+                <a href="https://www.google.com/maps/place/Carnes+CPA+LLC/@39.2766952,-94.673139,17z/data=!3m1!4b1!4m6!3m5!1s0x4070e90c9cccd68f:0x21cf7800af2768c1!8m2!3d39.2766911!4d-94.6705641!16s%2Fg%2F11b76lpkgz?entry=ttu&g_ep=EgoyMDI1MDczMC4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer" class="btn-primary">
                     <i class="fab fa-google"></i>
                     Read More Reviews on Google
                     <i class="fas fa-external-link-alt"></i>
@@ -430,7 +462,7 @@
                 <div class="about-content">
                     <div class="about-header">
                         <h2 class="section-title">About Carnes CPA LLC</h2>
-                        <p class="section-description">
+                        <p class="about-paragraph">
                             A Northland CPA with a personal and professional approach serving the Kansas City area since 2011.
                         </p>
                     </div>
@@ -452,21 +484,41 @@
                     </div>
                     
                     <div class="about-stats">
-                        <div class="about-stat">
-                            <div class="about-stat-number">14+</div>
-                            <div class="about-stat-label">Years of Experience</div>
+                        <div class="about-stat" style="display: flex; align-items: center; gap: 1rem; text-align: left;">
+                            <div style="flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 2rem; color: #B54F22;">
+                                <i class="fas fa-hand-holding-heart" aria-hidden="true"></i>
+                            </div>
+                            <div>
+                                <div class="about-stat-number" style="text-align: left;">Dedicated</div>
+                                <div class="about-stat-label" style="text-align: left;">Clients come first</div>
+                            </div>
                         </div>
-                        <div class="about-stat">
-                            <div class="about-stat-number">CPA</div>
-                            <div class="about-stat-label">Licensed Professional</div>
+                        <div class="about-stat" style="display: flex; align-items: center; gap: 1rem; text-align: left;">
+                            <div style="flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 2rem; color: #B54F22;">
+                                <i class="fas fa-lightbulb" aria-hidden="true"></i>
+                            </div>
+                            <div>
+                                <div class="about-stat-number" style="text-align: left;">Clarity</div>
+                                <div class="about-stat-label" style="text-align: left;">Simple, clear answers</div>
+                            </div>
                         </div>
-                        <div class="about-stat">
-                            <div class="about-stat-number">5.0</div>
-                            <div class="about-stat-label">Star Client Rating</div>
+                        <div class="about-stat" style="display: flex; align-items: center; gap: 1rem; text-align: left;">
+                            <div style="flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 2rem; color: #B54F22;">
+                                <i class="fas fa-clock" aria-hidden="true"></i>
+                            </div>
+                            <div>
+                                <div class="about-stat-number" style="text-align: left;">Timeliness</div>
+                                <div class="about-stat-label" style="text-align: left;">Always on time</div>
+                            </div>
                         </div>
-                        <div class="about-stat">
-                            <div class="about-stat-number">KC</div>
-                            <div class="about-stat-label">Northland Based</div>
+                        <div class="about-stat" style="display: flex; align-items: center; gap: 1rem; text-align: left;">
+                            <div style="flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 2rem; color: #B54F22;">
+                                <i class="fas fa-user-shield" aria-hidden="true"></i>
+                            </div>
+                            <div>
+                                <div class="about-stat-number" style="text-align: left;">Privacy</div>
+                                <div class="about-stat-label" style="text-align: left;">Your data stays safe</div>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -476,14 +528,27 @@
                          alt="Professional accounting and tax preparation workspace" 
                          class="about-image">
                     
-                    <div class="about-highlight">
-                        <h3 class="about-highlight-title">Why Choose Carnes CPA?</h3>
-                        <ul class="about-highlight-list">
-                            <li><i class="fas fa-check-circle"></i>Personal, down-to-earth approach</li>
-                            <li><i class="fas fa-check-circle"></i>Same-day response guarantee</li>
-                            <li><i class="fas fa-check-circle"></i>Fair, transparent pricing</li>
-                            <li><i class="fas fa-check-circle"></i>14+ years of trusted service</li>
-                        </ul>
+                    <div class="about-highlight meet-owner-block" style="display: flex; flex-direction: column; gap: 0.5rem; justify-content: space-between;">
+                        <div style="display: flex; align-items: center; gap: 1rem;">
+                            <div style="display: flex; flex-direction: column;">
+                                <h4 class="about-highlight-subtitle" style="margin-bottom: 0.25rem;">Meet the Owner</h4>
+                                <h3 class="about-highlight-title" style="margin: 0;">Sam</h3>
+                                <div class="about-owner-degrees" style="font-size: 1rem; color: #B54F22; font-weight: 600; margin-top: 0.1rem;">
+                                    CPA, MBA, B.S. Accounting
+                                </div>
+                            </div>
+                            <div class="owner-profile-photo" style="width: 56px; height: 56px; border-radius: 50%; overflow: hidden; background: #eee; display: flex; align-items: center; justify-content: center;">
+                                <!-- Replace the SVG below with an <img src="..." alt="Sam Carnes"> for real photo -->
+                                <svg width="48" height="48" viewBox="0 0 48 48" fill="none" aria-label="Owner profile icon" xmlns="http://www.w3.org/2000/svg">
+                                    <circle cx="24" cy="24" r="24" fill="#D4CFC8"/>
+                                    <circle cx="24" cy="19" r="8" fill="#B54F22"/>
+                                    <ellipse cx="24" cy="34" rx="12" ry="7" fill="#B54F22" fill-opacity="0.5"/>
+                                </svg>
+                            </div>
+                        </div>
+                        <p class="about-highlight-description" style="margin-top: 0.5rem;">
+                            With over 14 years of professional experience, Sam founded Carnes CPA to bring integrity, clarity, and confidence to Kansas City’s individuals and small businesses. As a licensed CPA, he is committed to a personal and hands-on approach with every client.
+                        </p>
                     </div>
                 </div>
             </div>
@@ -596,8 +661,8 @@
                             <div class="contact-info-content">
                                 <h4 class="contact-info-label">Office Address</h4>
                                 <p class="contact-info-text">
-                                    9596 N McGee St, Suite 100<br>
-                                    Kansas City, MO 64155
+                                    10100 N Ambassador Dr Suite 305<br>
+                                    Kansas City, MO 64153
                                 </p>
                             </div>
                         </div>
@@ -629,8 +694,8 @@
                             <div class="contact-info-content">
                                 <h4 class="contact-info-label">Business Hours</h4>
                                 <div class="contact-info-text">
-                                    <div>Mon-Thu: 8:30 AM - 5:00 PM</div>
-                                    <div>Fri: 8:30 AM - 4:30 PM</div>
+                                    <div>Mon-Thu: 9:00 AM - 5:00 PM</div>
+                                    <div>Fri: 9:00 AM - 4:30 PM</div>
                                     <div>Sat-Sun: Closed</div>
                                 </div>
                             </div>
@@ -662,7 +727,7 @@
                 <!-- Company Info -->
                 <div class="footer-section">
                     <div class="footer-logo">
-                        <img src="attached_assets/carnes-logo_1754365812791.png" alt="Carnes CPA Logo" class="footer-logo-img">
+                        <img src="assest/carnes-logo-darkBG.png" alt="Carnes CPA Logo" class="footer-logo-img">
                     </div>
                     <p class="footer-description">
                         Professional accounting and tax services serving the Kansas City Northland area since 2011.
@@ -713,7 +778,8 @@
                     <div class="footer-contact">
                         <div class="footer-contact-item">
                             <i class="fas fa-map-marker-alt"></i>
-                            <span>9596 N McGee St, Suite 100<br>Kansas City, MO 64155</span>
+                            <span>10100 N Ambassador Drive,
+                                Suite 305<br>Kansas City, MO 64153</span>
                         </div>
                         <div class="footer-contact-item">
                             <i class="fas fa-phone"></i>
@@ -729,7 +795,7 @@
             
             <div class="footer-bottom">
                 <div class="footer-copyright">
-                    © 2024 Carnes CPA LLC. All rights reserved. | Licensed CPA in Missouri
+                    © 2025 Carnes CPA, LLC. All rights reserved. | Licensed CPA in Missouri
                 </div>
                 <div class="footer-location">
                     Serving Kansas City & Northland Areas
@@ -748,12 +814,7 @@
         </div>
     </footer>
 
-    <!-- Floating CTA for mobile -->
-    <div class="floating-cta">
-        <a href="tel:816-489-7878" class="floating-cta-button">
-            <i class="fas fa-phone"></i>
-        </a>
-    </div>
+    
 
     <!-- Success Modal -->
     <div id="successModal" class="modal">
